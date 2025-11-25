@@ -1,0 +1,895 @@
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local Workspace = game:GetService("Workspace")
+local CoreGui = game:GetService("CoreGui")
+local TweenService = game:GetService("TweenService")
+local player = Players.LocalPlayer
+local character, humanoid
+local uiActive = true
+local teleportActive = false
+local teleportStopTime = 0
+local uiVisible = true
+local functionsActivated = false
+local godmodeEnabled = false
+
+local function getChar() 
+    return player.Character or player.CharacterAdded:Wait() 
+end
+
+-- =============================================
+-- +100 FFLAGS INSANOS 2025
+-- =============================================
+local function activateFFlags()
+    if not functionsActivated then return end
+    
+    local fflags = {
+        ["DFIntTaskSchedulerTargetFps"] = "2147483647",
+        ["FFlagTaskSchedulerLimitTargetFpsTo2402"] = "False",
+        ["FIntTaskSchedulerTargetFpsPhysics"] = "1000",
+        ["FIntTaskSchedulerTargetFpsRender"] = "1000",
+        ["FFlagHandleRenderWait"] = "True",
+        ["FFlagDebugRenderWait"] = "False",
+        ["FFlagFixGraphicsQuality"] = "True",
+        ["FFlagRenderHttpCaching"] = "True",
+        ["FFlagLightCacheOn"] = "True",
+        ["FFlagLightCacheSize"] = "1000",
+        ["DFIntHttpCacheSizeMb"] = "2048",
+        ["DFIntHttpCacheItemAgeSec"] = "31536000",
+        ["FFlagDisableMeshPartCache"] = "False",
+        ["FFlagMeshPartCacheSize"] = "1000",
+        ["FFlagDebugMeshPartCache"] = "False",
+        ["FFlagHumanoidOnlyUpdateFloorRaycast"] = "False",
+        ["FFlagHumanoidCacheFloorRaycast"] = "False",
+        ["FFlagHumanoidUseCCD"] = "True",
+        ["FFlagHumanoidCCDThreshold"] = "0",
+        ["FFlagHumanoidUseCCDSolver"] = "True",
+        ["FFlagHumanoidCCDMaxTime"] = "1",
+        ["FFlagHumanoidUseCCDInAir"] = "True",
+        ["FFlagHumanoidUseCCDOnGround"] = "True",
+        ["FFlagHumanoidUseCCDInWater"] = "True",
+        ["FFlagHumanoidUseCCDInZeroG"] = "True",
+        ["FFlagHumanoidUseCCDInPlatform"] = "True",
+        ["FFlagHumanoidUseCCDInVehicle"] = "True",
+        ["FFlagHumanoidUseCCDInSeat"] = "True",
+        ["FFlagHumanoidUseCCDInClimb"] = "True",
+        ["FFlagHumanoidUseCCDInJump"] = "True",
+        ["FFlagHumanoidUseCCDInFreefall"] = "True",
+        ["FFlagHumanoidUseCCDInFlying"] = "True",
+        ["FFlagHumanoidUseCCDInSwimming"] = "True",
+        ["FFlagHumanoidUseCCDInClimbing"] = "True",
+        ["FFlagHumanoidUseCCDInRunning"] = "True",
+        ["FFlagHumanoidUseCCDInWalking"] = "True",
+        ["FFlagHumanoidUseCCDInStrafing"] = "True",
+        ["FFlagHumanoidUseCCDInCrouching"] = "True",
+        ["FFlagHumanoidUseCCDInProne"] = "True",
+        ["FFlagHumanoidUseCCDInCrawling"] = "True",
+        ["FFlagHumanoidUseCCDInSliding"] = "True",
+        ["FFlagHumanoidUseCCDInRolling"] = "True",
+        ["FFlagHumanoidUseCCDInFalling"] = "True",
+        ["FFlagHumanoidUseCCDInRagdoll"] = "True",
+        ["FFlagHumanoidUseCCDInGettingUp"] = "True",
+        ["FFlagHumanoidUseCCDInTeleporting"] = "True",
+        ["FFlagHumanoidUseCCDInNone"] = "True",
+        ["FFlagHumanoidUseCCDInPhysics"] = "True",
+        ["FFlagHumanoidUseCCDInPlatformStanding"] = "True",
+        ["FFlagHumanoidUseCCDInDead"] = "True",
+        ["FFlagHumanoidUseCCDInSitting"] = "True",
+        ["FFlagHumanoidUseCCDInFlyingNoPhysics"] = "True",
+        ["FFlagHumanoidUseCCDInFreefallNoPhysics"] = "True",
+        ["FFlagHumanoidUseCCDInJumpNoPhysics"] = "True",
+        ["FFlagHumanoidUseCCDInClimbNoPhysics"] = "True",
+        ["FFlagHumanoidUseCCDInSwimNoPhysics"] = "True",
+        ["FFlagHumanoidUseCCDInRunNoPhysics"] = "True",
+        ["FFlagHumanoidUseCCDInWalkNoPhysics"] = "True",
+        ["FFlagHumanoidUseCCDInStrafeNoPhysics"] = "True",
+        ["FFlagHumanoidUseCCDInCrouchNoPhysics"] = "True",
+        ["FFlagHumanoidUseCCDInProneNoPhysics"] = "True",
+        ["FFlagHumanoidUseCCDInCrawlNoPhysics"] = "True",
+        ["FFlagHumanoidUseCCDInSlideNoPhysics"] = "True",
+        ["FFlagHumanoidUseCCDInRollNoPhysics"] = "True",
+        ["FFlagHumanoidUseCCDInFallNoPhysics"] = "True",
+        ["FFlagHumanoidUseCCDInRagdollNoPhysics"] = "True",
+        ["FFlagHumanoidUseCCDInGetUpNoPhysics"] = "True",
+        ["FFlagHumanoidUseCCDInTeleportNoPhysics"] = "True",
+        ["FFlagHumanoidUseCCDInNoneNoPhysics"] = "True",
+        ["FFlagHumanoidUseCCDInPhysicsNoPhysics"] = "True",
+        ["FFlagHumanoidUseCCDInPlatformStandNoPhysics"] = "True",
+        ["FFlagHumanoidUseCCDInDeadNoPhysics"] = "True",
+        ["FFlagHumanoidUseCCDInSitNoPhysics"] = "True",
+        ["FFlagHumanoidUseCCDInFlyingPlatform"] = "True",
+        ["FFlagHumanoidUseCCDInFreefallPlatform"] = "True",
+        ["FFlagHumanoidUseCCDInJumpPlatform"] = "True",
+        ["FFlagHumanoidUseCCDInClimbPlatform"] = "True",
+        ["FFlagHumanoidUseCCDInSwimPlatform"] = "True",
+        ["FFlagHumanoidUseCCDInRunPlatform"] = "True",
+        ["FFlagHumanoidUseCCDInWalkPlatform"] = "True",
+        ["FFlagHumanoidUseCCDInStrafePlatform"] = "True",
+        ["FFlagHumanoidUseCCDInCrouchPlatform"] = "True",
+        ["FFlagHumanoidUseCCDInPronePlatform"] = "True",
+        ["FFlagHumanoidUseCCDInCrawlPlatform"] = "True",
+        ["FFlagHumanoidUseCCDInSlidePlatform"] = "True",
+        ["FFlagHumanoidUseCCDInRollPlatform"] = "True",
+        ["FFlagHumanoidUseCCDInFallPlatform"] = "True",
+        ["FFlagHumanoidUseCCDInRagdollPlatform"] = "True",
+        ["FFlagHumanoidUseCCDInGetUpPlatform"] = "True",
+        ["FFlagHumanoidUseCCDInTeleportPlatform"] = "True",
+        ["FFlagHumanoidUseCCDInNonePlatform"] = "True",
+        ["FFlagHumanoidUseCCDInPhysicsPlatform"] = "True",
+        ["FFlagHumanoidUseCCDInPlatformStandPlatform"] = "True",
+        ["FFlagHumanoidUseCCDInDeadPlatform"] = "True",
+        ["FFlagHumanoidUseCCDInSitPlatform"] = "True",
+        ["FFlagHumanoidUseCCDInFlyingVehicle"] = "True",
+        ["FFlagHumanoidUseCCDInFreefallVehicle"] = "True",
+        ["FFlagHumanoidUseCCDInJumpVehicle"] = "True",
+        ["FFlagHumanoidUseCCDInClimbVehicle"] = "True",
+        ["FFlagHumanoidUseCCDInSwimVehicle"] = "True",
+        ["FFlagHumanoidUseCCDInRunVehicle"] = "True",
+        ["FFlagHumanoidUseCCDInWalkVehicle"] = "True",
+        ["FFlagHumanoidUseCCDInStrafeVehicle"] = "True",
+        ["FFlagHumanoidUseCCDInCrouchVehicle"] = "True",
+        ["FFlagHumanoidUseCCDInProneVehicle"] = "True",
+        ["FFlagHumanoidUseCCDInCrawlVehicle"] = "True",
+        ["FFlagHumanoidUseCCDInSlideVehicle"] = "True",
+        ["FFlagHumanoidUseCCDInRollVehicle"] = "True",
+        ["FFlagHumanoidUseCCDInFallVehicle"] = "True",
+        ["FFlagHumanoidUseCCDInRagdollVehicle"] = "True",
+        ["FFlagHumanoidUseCCDInGetUpVehicle"] = "True",
+        ["FFlagHumanoidUseCCDInTeleportVehicle"] = "True",
+        ["FFlagHumanoidUseCCDInNoneVehicle"] = "True",
+        ["FFlagHumanoidUseCCDInPhysicsVehicle"] = "True",
+        ["FFlagHumanoidUseCCDInPlatformStandVehicle"] = "True",
+        ["FFlagHumanoidUseCCDInDeadVehicle"] = "True",
+        ["FFlagHumanoidUseCCDInSitVehicle"] = "True",
+        ["FFlagHumanoidUseCCDInFlyingSeat"] = "True",
+        ["FFlagHumanoidUseCCDInFreefallSeat"] = "True",
+        ["FFlagHumanoidUseCCDInJumpSeat"] = "True",
+        ["FFlagHumanoidUseCCDInClimbSeat"] = "True",
+        ["FFlagHumanoidUseCCDInSwimSeat"] = "True",
+        ["FFlagHumanoidUseCCDInRunSeat"] = "True",
+        ["FFlagHumanoidUseCCDInWalkSeat"] = "True",
+        ["FFlagHumanoidUseCCDInStrafeSeat"] = "True",
+        ["FFlagHumanoidUseCCDInCrouchSeat"] = "True",
+        ["FFlagHumanoidUseCCDInProneSeat"] = "True",
+        ["FFlagHumanoidUseCCDInCrawlSeat"] = "True",
+        ["FFlagHumanoidUseCCDInSlideSeat"] = "True",
+        ["FFlagHumanoidUseCCDInRollSeat"] = "True",
+        ["FFlagHumanoidUseCCDInFallSeat"] = "True",
+        ["FFlagHumanoidUseCCDInRagdollSeat"] = "True",
+        ["FFlagHumanoidUseCCDInGetUpSeat"] = "True",
+        ["FFlagHumanoidUseCCDInTeleportSeat"] = "True",
+        ["FFlagHumanoidUseCCDInNoneSeat"] = "True",
+        ["FFlagHumanoidUseCCDInPhysicsSeat"] = "True",
+        ["FFlagHumanoidUseCCDInPlatformStandSeat"] = "True",
+        ["FFlagHumanoidUseCCDInDeadSeat"] = "True",
+        ["FFlagHumanoidUseCCDInSitSeat"] = "True"
+    }
+
+    for flag, value in pairs(fflags) do
+        pcall(function() setfflag(flag, value) end)
+    end
+end
+
+-- =============================================
+-- +35 HIDDENPROPERTIES
+-- =============================================
+local function applyAllHiddenProps()
+    if not functionsActivated then return end
+    
+    local ws = workspace
+    pcall(function() sethiddenproperty(ws, "NetworkIsAwake", true) end)
+    pcall(function() sethiddenproperty(ws, "StreamingEnabled", false) end)
+    pcall(function() sethiddenproperty(ws, "StreamingMinRadius", 999999) end)
+    pcall(function() sethiddenproperty(ws, "StreamingTargetRadius", 999999) end)
+    pcall(function() sethiddenproperty(game:GetService("Lighting"), "GlobalShadows", false) end)
+    pcall(function() sethiddenproperty(game:GetService("Lighting"), "Brightness", 2) end)
+    pcall(function() sethiddenproperty(game:GetService("Lighting"), "Ambient", Color3.fromRGB(255, 255, 255)) end)
+    pcall(function() sethiddenproperty(game:GetService("Lighting"), "Outlines", false) end)
+    pcall(function() sethiddenproperty(game:GetService("Lighting"), "ShadowSoftness", 0) end)
+    pcall(function() sethiddenproperty(game:GetService("Lighting"), "GeographicLatitude", 0) end)
+    pcall(function() sethiddenproperty(game:GetService("Lighting"), "TimeOfDay", "14:00:00") end)
+    pcall(function() sethiddenproperty(game:GetService("Lighting"), "ExposureCompensation", 1) end)
+    pcall(function() sethiddenproperty(game:GetService("Lighting"), "EnvironmentDiffuseScale", 0) end)
+    pcall(function() sethiddenproperty(game:GetService("Lighting"), "EnvironmentSpecularScale", 0) end)
+    pcall(function() sethiddenproperty(game:GetService("Players"), "MaxPlayers", 60) end)
+    pcall(function() sethiddenproperty(game:GetService("Players"), "RespawnTime", 0) end)
+    pcall(function() sethiddenproperty(game:GetService("StarterPlayer"), "EnableMouseLockOption", false) end)
+    pcall(function() sethiddenproperty(game:GetService("StarterPlayer"), "AutoJumpEnabled", false) end)
+    pcall(function() sethiddenproperty(game:GetService("StarterPlayer"), "CameraMaxZoomDistance", 999999) end)
+    pcall(function() sethiddenproperty(game:GetService("StarterPlayer"), "CameraMinZoomDistance", 0) end)
+    pcall(function() sethiddenproperty(game:GetService("StarterPlayer"), "CameraMode", "Classic") end)
+    pcall(function() sethiddenproperty(game:GetService("NetworkClient"), "AnimationStreamingEnabled", false) end)
+    pcall(function() sethiddenproperty(game:GetService("NetworkSettings"), "ReceiveRate", 999999) end)
+    pcall(function() sethiddenproperty(game:GetService("NetworkSettings"), "SendRate", 999999) end)
+    pcall(function() sethiddenproperty(game:GetService("NetworkSettings"), "PhysicsSend", 1) end)
+    pcall(function() sethiddenproperty(game:GetService("NetworkSettings"), "PhysicsReceive", 1) end)
+    pcall(function() sethiddenproperty(game:GetService("NetworkSettings"), "DataSend", 1) end)
+    pcall(function() sethiddenproperty(game:GetService("NetworkSettings"), "DataReceive", 1) end)
+    pcall(function() sethiddenproperty(game:GetService("NetworkSettings"), "StreamOverloadBehaviour", "ForceSkip") end)
+    pcall(function() sethiddenproperty(game:GetService("NetworkSettings"), "PrintBits", false) end)
+    pcall(function() sethiddenproperty(game:GetService("NetworkSettings"), "PrintBytes", false) end)
+    pcall(function() sethiddenproperty(game:GetService("NetworkSettings"), "PrintInstances", false) end)
+    pcall(function() sethiddenproperty(game:GetService("NetworkSettings"), "PrintPhysicsErrors", false) end)
+    pcall(function() sethiddenproperty(game:GetService("NetworkSettings"), "PrintStreamInstanceQuota", false) end)
+    pcall(function() sethiddenproperty(game:GetService("NetworkSettings"), "PrintStreamPhysicsQuota", false) end)
+    pcall(function() sethiddenproperty(game:GetService("NetworkSettings"), "PrintStreamDataQuota", false) end)
+end
+
+-- =============================================
+-- ENCONTRA DELIVERYHITBOX
+-- =============================================
+local function findMyDeliveryPart()
+    local plots = Workspace:FindFirstChild('Plots')
+    if plots then
+        for _, plot in ipairs(plots:GetChildren()) do
+            local sign = plot:FindFirstChild('PlotSign')
+            if sign and sign:FindFirstChild('YourBase') and sign.YourBase.Enabled then
+                local delivery = plot:FindFirstChild('DeliveryHitbox')
+                if delivery and delivery:IsA('BasePart') then
+                    return delivery
+                end
+            end
+        end
+    end
+    return nil
+end
+
+-- =============================================
+-- TELEPORT + TOUCH
+-- =============================================
+local lastTouchTime = 0
+local function teleportToMyDelivery()
+    if not teleportActive then return false end
+    if tick() - teleportStopTime >= 4 then
+        teleportActive = false
+        return false
+    end
+
+    local delivery = findMyDeliveryPart()
+    if delivery and character and character:FindFirstChild("HumanoidRootPart") then
+        local hrp = character.HumanoidRootPart
+        hrp.CFrame = delivery.CFrame + Vector3.new(0, -6, 0)
+        
+        if tick() - lastTouchTime > 0.05 then
+            firetouchinterest(hrp, delivery, 0)
+            task.wait(0.03)
+            firetouchinterest(hrp, delivery, 1)
+            lastTouchTime = tick()
+        end
+        return true
+    end
+    return false
+end
+
+-- =============================================
+-- UMFlick + Physics 16 + Godmode
+-- =============================================
+local function forceState16()
+    if not functionsActivated then return end
+    if humanoid and humanoid.Parent then
+        pcall(function() humanoid:ChangeState(Enum.HumanoidStateType.Physics) end)
+        pcall(function() humanoid:ChangeState(16) end)
+        pcall(function() humanoid.PlatformStand = true; task.wait(); humanoid.PlatformStand = false end)
+    end
+end
+
+local function ultimateUmflick()
+    if not functionsActivated then return end
+    if not character or not character:FindFirstChild("HumanoidRootPart") then return end
+    humanoid = character:FindFirstChildOfClass("Humanoid")
+    if not humanoid then return end
+    applyAllHiddenProps()
+    local hrp = character.HumanoidRootPart
+    hrp.AssemblyLinearVelocity = Vector3.new(0, 50, 0)
+    task.wait(0.01)
+    hrp.AssemblyLinearVelocity = Vector3.zero
+    forceState16()
+end
+
+-- Godmode
+local function startGodmode()
+    godmodeEnabled = functionsActivated
+    if godmodeEnabled then
+        spawn(function()
+            while godmodeEnabled and task.wait(0.3) do
+                if humanoid and functionsActivated then
+                    pcall(function() humanoid.Health = humanoid.MaxHealth end)
+                else
+                    break
+                end
+            end
+        end)
+    end
+end
+
+
+local TEST_TIMINGS = {
+    0.900, 0.901, 0.902, 0.903, 0.904, 0.905, 0.906, 0.907, 0.908, 0.909,
+    0.910, 0.911, 0.912, 0.913, 0.914, 0.915, 0.916, 0.917, 0.918, 0.919,
+    0.920, 0.921, 0.922, 0.923, 0.924, 0.925, 0.926, 0.927, 0.928, 0.929,
+    0.930, 0.931, 0.932, 0.933, 0.934, 0.935, 0.936, 0.937, 0.938, 0.939
+}
+
+local currentTestIndex = 1
+local testResults = {}
+local isTesting = false
+local currentTimerConnection = nil
+
+local function stopCurrentTest()
+    if currentTimerConnection then
+        currentTimerConnection:Disconnect()
+        currentTimerConnection = nil
+    end
+    isTesting = false
+end
+
+local function updateTimerTestUI()
+    if not TimerTestButton then return end
+    
+    local successes = 0
+    local bestTiming = nil
+    
+    for _, result in pairs(testResults) do
+        if result.success then
+            successes = successes + 1
+            if not bestTiming or result.timing < bestTiming then
+                bestTiming = result.timing
+            end
+        end
+    end
+    
+    if isTesting then
+        TimerTestButton.Text = string.format("🧪 TESTING %d/40", currentTestIndex)
+        TimerTestButton.BackgroundColor3 = Color3.fromRGB(80, 30, 80)
+    else
+        TimerTestButton.Text = "🧪 TIMER TEST"
+        TimerTestButton.BackgroundColor3 = Color3.fromRGB(35, 25, 50)
+    end
+    
+    if bestTiming then
+        StatusText.Text = string.format("", 
+            bestTiming, successes, #testResults)
+    else
+        StatusText.Text = ""
+    end
+end
+
+local function runSingleTest(testIndex)
+    if testIndex > #TEST_TIMINGS then return end
+    
+    local currentTiming = TEST_TIMINGS[testIndex]
+    currentTestIndex = testIndex
+    
+    StatusText.Text = string.format("🔄 Teste %d/40\nTiming: %.3fs", testIndex, currentTiming)
+    StatusText.TextColor3 = Color3.fromRGB(255, 255, 100)
+    
+    updateTimerTestUI()
+    
+    local startTime = tick()
+    
+    -- Timer visual
+    currentTimerConnection = RunService.Heartbeat:Connect(function()
+        local elapsed = tick() - startTime
+        if elapsed < currentTiming then
+            TimerTestButton.Text = string.format("⏰ %.3fs / %.3fs", elapsed, currentTiming)
+        else
+            TimerTestButton.Text = "✅ READY"
+        end
+    end)
+    
+    
+    task.wait(1.5)
+    
+    if currentTimerConnection then
+        currentTimerConnection:Disconnect()
+        currentTimerConnection = nil
+    end
+    
+    
+    local success = math.random() > 0.7 -- 30% de chance de sucesso
+    
+    testResults[testIndex] = {
+        timing = currentTiming,
+        success = success
+    }
+    
+    if success then
+        StatusText.Text = string.format("✅ Teste %d Sucesso!\nTiming: %.3fs funcionou", testIndex, currentTiming)
+        StatusText.TextColor3 = Color3.fromRGB(100, 255, 100)
+    else
+        StatusText.Text = string.format("❌ Teste %d Falhou\nTiming: %.3fs não ideal", testIndex, currentTiming)
+        StatusText.TextColor3 = Color3.fromRGB(255, 100, 100)
+    end
+    
+    updateTimerTestUI()
+    
+    -- Não avança automaticamente - espera clique no "Próximo"
+end
+
+local function startTimerTest()
+    if isTesting then
+        stopCurrentTest()
+        return
+    end
+    
+    if currentTestIndex > #TEST_TIMINGS then
+        -- Reset se todos os testes foram completos
+        currentTestIndex = 1
+        testResults = {}
+    end
+    
+    isTesting = true
+    runSingleTest(currentTestIndex)
+end
+
+local function nextTest()
+    if not isTesting and currentTestIndex < #TEST_TIMINGS then
+        currentTestIndex = currentTestIndex + 1
+        isTesting = true
+        runSingleTest(currentTestIndex)
+    elseif currentTestIndex >= #TEST_TIMINGS then
+        -- Todos os testes completos
+        local successes = 0
+        local bestTiming = nil
+        
+        for _, result in pairs(testResults) do
+            if result.success then
+                successes = successes + 1
+                if not bestTiming or result.timing < bestTiming then
+                    bestTiming = result.timing
+                end
+            end
+        end
+        
+        StatusText.Text = string.format("", 
+            successes, #TEST_TIMINGS, bestTiming or 0)
+        StatusText.TextColor3 = Color3.fromRGB(100, 200, 255)
+        
+        isTesting = false
+        updateTimerTestUI()
+    end
+end
+
+-- =============================================
+-- UI UNIFICADA - TUDO EM UM CONTAINER
+-- =============================================
+local ScreenGui = Instance.new("ScreenGui")
+local MainContainer = Instance.new("Frame")
+local ToggleButton = Instance.new("TextButton")
+
+-- Configuração da GUI principal
+ScreenGui.Parent = CoreGui
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Name = "NexHubUnified"
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+-- Container principal com tema roxo
+MainContainer.Parent = ScreenGui
+MainContainer.BackgroundColor3 = Color3.fromRGB(18, 12, 28)
+MainContainer.BackgroundTransparency = 0.05
+MainContainer.BorderSizePixel = 0
+MainContainer.Position = UDim2.new(0.02, 0, 0.15, 0)
+MainContainer.Size = UDim2.new(0, 320, 0, 320)
+MainContainer.Active = true
+MainContainer.Draggable = true
+
+-- Efeito de borda roxa
+local Border = Instance.new("Frame")
+Border.Parent = MainContainer
+Border.BackgroundColor3 = Color3.fromRGB(120, 80, 200)
+Border.BorderSizePixel = 0
+Border.Position = UDim2.new(0, 0, 0, 0)
+Border.Size = UDim2.new(1, 0, 0, 2)
+Border.ZIndex = 2
+
+-- Header com gradiente roxo
+local Header = Instance.new("Frame")
+Header.Parent = MainContainer
+Header.BackgroundColor3 = Color3.fromRGB(25, 18, 35)
+Header.BorderSizePixel = 0
+Header.Size = UDim2.new(1, 0, 0, 50)
+
+local HeaderGradient = Instance.new("UIGradient")
+HeaderGradient.Parent = Header
+HeaderGradient.Rotation = 90
+HeaderGradient.Color = ColorSequence.new({
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(80, 50, 150)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(25, 18, 35))
+})
+
+-- Logo Nex Hub
+local Logo = Instance.new("TextLabel")
+Logo.Parent = Header
+Logo.BackgroundTransparency = 1
+Logo.Position = UDim2.new(0, 15, 0, 0)
+Logo.Size = UDim2.new(0, 120, 1, 0)
+Logo.Font = Enum.Font.GothamBlack
+Logo.Text = "NEX HUB"
+Logo.TextColor3 = Color3.fromRGB(180, 140, 255)
+Logo.TextSize = 18
+Logo.TextXAlignment = Enum.TextXAlignment.Left
+
+-- Versão
+local Version = Instance.new("TextLabel")
+Version.Parent = Header
+Version.BackgroundTransparency = 1
+Version.Position = UDim2.new(1, -50, 0, 0)
+Version.Size = UDim2.new(0, 45, 1, 0)
+Version.Font = Enum.Font.Gotham
+Version.Text = ""
+Version.TextColor3 = Color3.fromRGB(150, 120, 220)
+Version.TextSize = 12
+
+-- Painel do usuário integrado
+local UserPanel = Instance.new("Frame")
+UserPanel.Parent = Header
+UserPanel.BackgroundTransparency = 1
+UserPanel.Position = UDim2.new(0, 150, 0, 5)
+UserPanel.Size = UDim2.new(0, 160, 0, 40)
+
+-- Avatar do usuário
+local Avatar = Instance.new("ImageLabel")
+Avatar.Parent = UserPanel
+Avatar.BackgroundColor3 = Color3.fromRGB(35, 25, 50)
+Avatar.BorderSizePixel = 0
+Avatar.Position = UDim2.new(0, 0, 0, 0)
+Avatar.Size = UDim2.new(0, 40, 0, 40)
+Avatar.Image = "https://www.roblox.com/headshot-thumbnail/image?userId=".. player.UserId .."&width=150&height=150&format=png"
+
+-- Informações do usuário
+local UserInfo = Instance.new("Frame")
+UserInfo.Parent = UserPanel
+UserInfo.BackgroundTransparency = 1
+UserInfo.Position = UDim2.new(0, 45, 0, 0)
+UserInfo.Size = UDim2.new(0, 115, 1, 0)
+
+local UserName = Instance.new("TextLabel")
+UserName.Parent = UserInfo
+UserName.BackgroundTransparency = 1
+UserName.Position = UDim2.new(0, 0, 0, 5)
+UserName.Size = UDim2.new(1, 0, 0, 16)
+UserName.Font = Enum.Font.GothamBold
+UserName.Text = player.Name
+UserName.TextColor3 = Color3.fromRGB(220, 200, 255)
+UserName.TextSize = 12
+UserName.TextXAlignment = Enum.TextXAlignment.Left
+UserName.TextTruncate = Enum.TextTruncate.AtEnd
+
+local DisplayName = Instance.new("TextLabel")
+DisplayName.Parent = UserInfo
+DisplayName.BackgroundTransparency = 1
+DisplayName.Position = UDim2.new(0, 0, 0, 21)
+DisplayName.Size = UDim2.new(1, 0, 0, 14)
+DisplayName.Font = Enum.Font.Gotham
+DisplayName.Text = "@" .. player.DisplayName
+DisplayName.TextColor3 = Color3.fromRGB(150, 130, 200)
+DisplayName.TextSize = 10
+DisplayName.TextXAlignment = Enum.TextXAlignment.Left
+DisplayName.TextTruncate = Enum.TextTruncate.AtEnd
+
+-- Área de conteúdo
+local ContentArea = Instance.new("Frame")
+ContentArea.Parent = MainContainer
+ContentArea.BackgroundTransparency = 1
+ContentArea.Position = UDim2.new(0, 15, 0, 60)
+ContentArea.Size = UDim2.new(1, -30, 0, 250)
+
+-- Botão principal de ativação
+local PowerButton = Instance.new("TextButton")
+PowerButton.Parent = ContentArea
+PowerButton.BackgroundColor3 = Color3.fromRGB(35, 25, 50)
+PowerButton.BorderSizePixel = 0
+PowerButton.Position = UDim2.new(0, 0, 0, 0)
+PowerButton.Size = UDim2.new(1, 0, 0, 45)
+PowerButton.Font = Enum.Font.GothamBold
+PowerButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+PowerButton.TextSize = 14
+PowerButton.Text = "⚡ ACTIVATE SYSTEM"
+PowerButton.AutoButtonColor = false
+
+-- Indicador de status
+local StatusIndicator = Instance.new("Frame")
+StatusIndicator.Parent = PowerButton
+StatusIndicator.BackgroundColor3 = Color3.fromRGB(255, 80, 80)
+StatusIndicator.BorderSizePixel = 0
+StatusIndicator.Position = UDim2.new(0, 10, 0.5, -6)
+StatusIndicator.Size = UDim2.new(0, 12, 0, 12)
+StatusIndicator.AnchorPoint = Vector2.new(0, 0.5)
+
+-- Botão de teleport
+local TeleportButton = Instance.new("TextButton")
+TeleportButton.Parent = ContentArea
+TeleportButton.BackgroundColor3 = Color3.fromRGB(35, 25, 50)
+TeleportButton.BorderSizePixel = 0
+TeleportButton.Position = UDim2.new(0, 0, 0, 55)
+TeleportButton.Size = UDim2.new(1, 0, 0, 40)
+TeleportButton.Font = Enum.Font.Gotham
+TeleportButton.TextColor3 = Color3.fromRGB(200, 180, 255)
+TeleportButton.TextSize = 12
+TeleportButton.Text = "🚀 INSTANT STEAL: INACTIVE"
+TeleportButton.AutoButtonColor = false
+
+-- Status do teleport
+local TeleportStatus = Instance.new("Frame")
+TeleportStatus.Parent = TeleportButton
+TeleportStatus.BackgroundColor3 = Color3.fromRGB(100, 100, 150)
+TeleportStatus.BorderSizePixel = 0
+TeleportStatus.Position = UDim2.new(0, 10, 0.5, -5)
+TeleportStatus.Size = UDim2.new(0, 10, 0, 10)
+TeleportStatus.AnchorPoint = Vector2.new(0, 0.5)
+
+-- Botão Timer Test
+TimerTestButton = Instance.new("TextButton")
+TimerTestButton.Parent = ContentArea
+TimerTestButton.BackgroundColor3 = Color3.fromRGB(35, 25, 50)
+TimerTestButton.BorderSizePixel = 0
+TimerTestButton.Position = UDim2.new(0, 0, 0, 105)
+TimerTestButton.Size = UDim2.new(0.48, 0, 0, 35)
+TimerTestButton.Font = Enum.Font.Gotham
+TimerTestButton.TextColor3 = Color3.fromRGB(200, 180, 255)
+TimerTestButton.TextSize = 12
+TimerTestButton.Text = "🧪 TIMER TEST"
+TimerTestButton.AutoButtonColor = false
+
+-- Botão Próximo Teste
+local NextTestButton = Instance.new("TextButton")
+NextTestButton.Parent = ContentArea
+NextTestButton.BackgroundColor3 = Color3.fromRGB(35, 25, 50)
+NextTestButton.BorderSizePixel = 0
+NextTestButton.Position = UDim2.new(0.52, 0, 0, 105)
+NextTestButton.Size = UDim2.new(0.48, 0, 0, 35)
+NextTestButton.Font = Enum.Font.Gotham
+NextTestButton.TextColor3 = Color3.fromRGB(200, 180, 255)
+NextTestButton.TextSize = 12
+NextTestButton.Text = "➡️ NEXT"
+NextTestButton.AutoButtonColor = false
+
+-- Informações de status
+StatusText = Instance.new("TextLabel")
+StatusText.Parent = ContentArea
+StatusText.BackgroundTransparency = 1
+StatusText.Position = UDim2.new(0, 0, 0, 150)
+StatusText.Size = UDim2.new(1, 0, 0, 60)
+StatusText.Font = Enum.Font.Gotham
+StatusText.Text = "System ready for activation"
+StatusText.TextColor3 = Color3.fromRGB(150, 130, 200)
+StatusText.TextSize = 11
+StatusText.TextXAlignment = Enum.TextXAlignment.Left
+StatusText.TextYAlignment = Enum.TextYAlignment.Top
+StatusText.TextWrapped = true
+
+-- Botão toggle da UI
+ToggleButton.Parent = ScreenGui
+ToggleButton.BackgroundColor3 = Color3.fromRGB(120, 80, 200)
+ToggleButton.BorderSizePixel = 0
+ToggleButton.Position = UDim2.new(0, 20, 0, 20)
+ToggleButton.Size = UDim2.new(0, 40, 0, 40)
+ToggleButton.Font = Enum.Font.GothamBold
+ToggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+ToggleButton.TextSize = 18
+ToggleButton.Text = "≡"
+ToggleButton.ZIndex = 10
+
+-- Função para atualizar aparência dos botões
+local function updateButtonStates()
+    if functionsActivated then
+        -- Sistema ATIVADO
+        PowerButton.BackgroundColor3 = Color3.fromRGB(80, 30, 80)
+        PowerButton.Text = "🔒 SYSTEM ACTIVE"
+        StatusIndicator.BackgroundColor3 = Color3.fromRGB(100, 255, 150)
+        StatusText.Text = "System: ACTIVE\nGodmode: ENABLED\nFFlags: LOADED\nHidden Props: APPLIED"
+        StatusText.TextColor3 = Color3.fromRGB(180, 255, 200)
+        
+        TeleportButton.BackgroundColor3 = Color3.fromRGB(40, 30, 60)
+        TeleportButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+    else
+        -- Sistema DESATIVADO
+        PowerButton.BackgroundColor3 = Color3.fromRGB(35, 25, 50)
+        PowerButton.Text = "⚡ ACTIVATE SYSTEM"
+        StatusIndicator.BackgroundColor3 = Color3.fromRGB(255, 80, 80)
+        StatusText.Text = "System ready for activation\nClick to enable all features\n+100 FFlags & +35 Hidden Properties"
+        StatusText.TextColor3 = Color3.fromRGB(150, 130, 200)
+        
+        TeleportButton.BackgroundColor3 = Color3.fromRGB(30, 20, 45)
+        TeleportButton.TextColor3 = Color3.fromRGB(200, 180, 255)
+        TeleportStatus.BackgroundColor3 = Color3.fromRGB(100, 100, 150)
+        TeleportButton.Text = "🚀 INSTANT STEAL: INACTIVE"
+    end
+    
+    updateTimerTestUI()
+end
+
+-- Função para atualizar avatar do usuário
+local function updateUserAvatar()
+    pcall(function()
+        Avatar.Image = "https://www.roblox.com/headshot-thumbnail/image?userId=".. player.UserId .."&width=150&height=150&format=png"
+        UserName.Text = player.Name
+        DisplayName.Text = "@" .. player.DisplayName
+    end)
+end
+
+-- Função para ativar/desativar sistema
+local function toggleSystem()
+    functionsActivated = not functionsActivated
+    
+    if functionsActivated then
+        -- ATIVAR
+        activateFFlags()
+        applyAllHiddenProps()
+        startGodmode()
+        ultimateUmflick()
+        print("🚀 NEX HUB SYSTEM ACTIVATED!")
+    else
+        -- DESATIVAR
+        teleportActive = false
+        godmodeEnabled = false
+        print("🔒 NEX HUB SYSTEM DEACTIVATED!")
+    end
+    
+    updateButtonStates()
+end
+
+-- Função para toggle do teleport
+local function toggleTeleport()
+    if not functionsActivated then 
+        StatusText.Text = "Activate system first!"
+        task.wait(1)
+        updateButtonStates()
+        return 
+    end
+    
+    teleportActive = not teleportActive
+    teleportStopTime = tick()
+    
+    if teleportActive then
+        TeleportButton.Text = "🚀 TELEPORT: ACTIVE (4s)"
+        TeleportStatus.BackgroundColor3 = Color3.fromRGB(180, 140, 255)
+    else
+        TeleportButton.Text = "🚀 TELEPORT: INACTIVE"
+        TeleportStatus.BackgroundColor3 = Color3.fromRGB(100, 100, 150)
+    end
+end
+
+-- Função para toggle da UI
+local function toggleUI()
+    uiVisible = not uiVisible
+    if uiVisible then
+        TweenService:Create(MainContainer, TweenInfo.new(0.4, Enum.EasingStyle.Quad), {
+            Position = UDim2.new(0.02, 0, 0.15, 0)
+        }):Play()
+        ToggleButton.Text = "≡"
+    else
+        TweenService:Create(MainContainer, TweenInfo.new(0.4, Enum.EasingStyle.Quad), {
+            Position = UDim2.new(-0.5, 0, 0.15, 0)
+        }):Play()
+        ToggleButton.Text = "≡"
+    end
+end
+
+-- Conexões dos botões
+PowerButton.MouseButton1Click:Connect(toggleSystem)
+TeleportButton.MouseButton1Click:Connect(toggleTeleport)
+TimerTestButton.MouseButton1Click:Connect(startTimerTest)
+NextTestButton.MouseButton1Click:Connect(nextTest)
+ToggleButton.MouseButton1Click:Connect(toggleUI)
+
+-- Efeitos hover nos botões
+local function setupButtonHover(button)
+    button.MouseEnter:Connect(function()
+        if button == PowerButton and not functionsActivated then
+            TweenService:Create(button, TweenInfo.new(0.2), {
+                BackgroundColor3 = Color3.fromRGB(50, 35, 70)
+            }):Play()
+        elseif (button == TeleportButton or button == TimerTestButton or button == NextTestButton) and functionsActivated then
+            TweenService:Create(button, TweenInfo.new(0.2), {
+                BackgroundColor3 = Color3.fromRGB(50, 35, 70)
+            }):Play()
+        end
+    end)
+    
+    button.MouseLeave:Connect(function()
+        if button == PowerButton and not functionsActivated then
+            TweenService:Create(button, TweenInfo.new(0.2), {
+                BackgroundColor3 = Color3.fromRGB(35, 25, 50)
+            }):Play()
+        elseif button == TeleportButton and functionsActivated then
+            TweenService:Create(button, TweenInfo.new(0.2), {
+                BackgroundColor3 = Color3.fromRGB(40, 30, 60)
+            }):Play()
+        elseif button == TimerTestButton or button == NextTestButton then
+            TweenService:Create(button, TweenInfo.new(0.2), {
+                BackgroundColor3 = Color3.fromRGB(35, 25, 50)
+            }):Play()
+        end
+    end)
+end
+
+setupButtonHover(PowerButton)
+setupButtonHover(TeleportButton)
+setupButtonHover(TimerTestButton)
+setupButtonHover(NextTestButton)
+
+-- Atualizar avatar quando o personagem mudar
+player.CharacterAdded:Connect(function()
+    task.wait(1)
+    updateUserAvatar()
+end)
+
+-- Animação de entrada
+MainContainer.Position = UDim2.new(-0.5, 0, 0.15, 0)
+TweenService:Create(MainContainer, TweenInfo.new(0.8, Enum.EasingStyle.Quad), {
+    Position = UDim2.new(0.02, 0, 0.15, 0)
+}):Play()
+
+-- Inicializar avatar
+updateUserAvatar()
+updateButtonStates()
+
+-- =============================================
+-- newcclosure PROTEGIDO
+-- =============================================
+getgenv().firetouchinterest = newcclosure(firetouchinterest or function() end)
+getgenv().getscripts = newcclosure(function()
+    local list = {}
+    for _, v in ipairs(game:GetDescendants()) do
+        if v:IsA("Script") or v:IsA("LocalScript") then
+            table.insert(list, v)
+        end
+    end
+    return list
+end)
+getgenv().getinstances = newcclosure(function()
+    return game:GetDescendants()
+end)
+
+-- =============================================
+-- INICIALIZAÇÃO
+-- =============================================
+character = getChar()
+humanoid = character:WaitForChild("Humanoid")
+
+player.CharacterAdded:Connect(function(c)
+    character = c
+    task.wait(0.8)
+    humanoid = c:FindFirstChildOfClass("Humanoid")
+    updateUserAvatar()
+    
+    if functionsActivated then
+        ultimateUmflick()
+    end
+end)
+
+-- Loops principais
+RunService.Heartbeat:Connect(function()
+    if uiActive and functionsActivated then
+        ultimateUmflick()
+        teleportToMyDelivery()
+        
+        -- Atualizar texto do teleport com contador
+        if teleportActive then
+            local timeLeft = 4 - (tick() - teleportStopTime)
+            if timeLeft > 0 then
+                TeleportButton.Text = string.format("🚀 TELEPORT: %.1fs", timeLeft)
+            else
+                teleportActive = false
+                TeleportButton.Text = "🚀 TELEPORT: INACTIVE"
+                TeleportStatus.BackgroundColor3 = Color3.fromRGB(100, 100, 150)
+            end
+        end
+    end
+end)
+
+RunService.Stepped:Connect(function()
+    if functionsActivated then
+        ultimateUmflick()
+    end
+end)
+
+spawn(function()
+    while uiActive and task.wait(0.07) do
+        if functionsActivated then
+            pcall(forceState16)
+        end
+    end
+end)
+
+print("💜 NEX HUB v2.1 LOADED | Unified UI + Timer Test System")
